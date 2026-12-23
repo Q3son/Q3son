@@ -12,12 +12,16 @@ I'm Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web a
 <td width="50%" valign="top"><a href="https://q3son.github.io/#pain"><img src="img/appendicitis.jpg" alt="Three screens of the pain assessment app"></a><br><b><a href="https://q3son.github.io/#pain">Pain assessment for acute appendicitis</a></b><br>Offline Android app for an emergency ward, with 191 automated tests. Simulated patients shown.</td>
 </tr>
 <tr>
+<td valign="top"><a href="https://ciclatambo.vercel.app/demo"><img src="img/ciclatambo.jpg" alt="CiclaTambo demo with the ten stages of a batch"></a><br><b><a href="https://ciclatambo.vercel.app/demo">CiclaTambo</a></b><br>Tracks rice straw from the field to a public no-burn seal. First place at Innovathon Mollendo 2026, in a team of five. <a href="https://ciclatambo.vercel.app/demo">Follow a batch live</a>.</td>
+<td valign="top"><a href="https://q3son.github.io/demos/ticketstorm/"><img src="img/ticketstorm.jpg" alt="TicketStorm showing threads waiting for a lock"></a><br><b><a href="https://github.com/Q3son/ticketstorm">TicketStorm</a></b><br>Shows step by step how C++17 threads compete for the same tickets. <a href="https://q3son.github.io/demos/ticketstorm/">Watch it run</a>.</td>
+</tr>
+<tr>
 <td valign="top"><a href="https://github.com/yughiyami/factored-hackathon-2026-eris"><img src="img/iris.jpg" alt="Chat where IRIS opens a dispute for a card charge"></a><br><b><a href="https://github.com/yughiyami/factored-hackathon-2026-eris">IRIS</a></b><br>AI agent for bank disputes where written rules, not the model, decide about money. Built in a team of three.</td>
 <td valign="top"><a href="https://github.com/Q3son/rikuy-lab"><img src="img/rikuy.jpg" alt="Hologram of the digestive system in four views"></a><br><b><a href="https://github.com/Q3son/rikuy-lab">Rikuy Lab</a></b><br>Holographic science lab with an AI tutor for schools without a laboratory. Built with <a href="https://github.com/yughiyami">Daniel Marrón</a>.</td>
 </tr>
 </table>
 
-More code: [minivan fleet control](https://github.com/Q3son/minivanes-control) (Next.js, Supabase), [TicketStorm](https://github.com/Q3son/ticketstorm) (C++17 concurrency, [live demo](https://q3son.github.io/demos/ticketstorm/)) and [BatVision](https://github.com/Q3son/BatVision) (haptic vest, C++ and ESP32).
+More code: [minivan fleet control](https://github.com/Q3son/minivanes-control) (Next.js, Supabase) and [BatVision](https://github.com/Q3son/BatVision) (haptic vest, C++ and ESP32).
 
 ## Building now
 
