@@ -1,57 +1,32 @@
-# Edson Subia
+<a href="https://q3son.github.io"><img src="img/factory.gif" width="100%" alt="A factory line sorting yellow and white parts, next to the words: Software that runs real things."></a>
 
-**Desarrollador full stack y fundador técnico** · Arequipa, Perú
+I'm Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web apps, AI agents and industrial systems that keep working when the internet doesn't. That factory is my own simulation: [open the site and press the emergency stop](https://q3son.github.io).
 
-Construyo plataformas web y móviles, agentes de IA y sistemas IoT que siguen funcionando cuando no hay
-internet. Me interesan los sistemas híbridos: IA con reglas auditables, nube con operación local y
-software con hardware.
+**I take freelance and remote work, in English and Spanish (UTC−5).** Write to me at [edson_sh_9@hotmail.com](mailto:edson_sh_9@hotmail.com), or see my [CV](https://q3son.github.io/Edson_Subia_CV_EN.pdf) and [LinkedIn](https://www.linkedin.com/in/edson-fabricio-subia-huaicane-708a22170).
 
-- Fundador de **Anovum** · Cofundador de **GEOSENTRY** y **WARPIN**
-- Presidente del Comité de Robótica y Automatización Industrial de **ACM UNSA**, y de **IEEE RAS** e **IEEE EMBS** UNSA
-- Ingeniería de Sistemas en la **UNSA** · Electrónica y Automatización Industrial en **TECSUP**
+## Selected work
 
-## En qué trabajo
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://q3son.github.io/demos/smart-factory/?view=3d"><img src="img/factory.jpg" alt="Control panel with a 3D factory cell"></a><br><b><a href="https://github.com/Q3son/Concurso_PLC">Smart factory</a></b><br>PLC program, control panel and digital twin of a sorting line. <a href="https://q3son.github.io/demos/smart-factory/?view=3d">Operate it live</a>.</td>
+<td width="50%" valign="top"><a href="https://q3son.github.io/#pain"><img src="img/appendicitis.jpg" alt="Three screens of the pain assessment app"></a><br><b><a href="https://q3son.github.io/#pain">Pain assessment for acute appendicitis</a></b><br>Offline Android app for an emergency ward, with 191 automated tests. Simulated patients shown.</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/yughiyami/factored-hackathon-2026-eris"><img src="img/iris.jpg" alt="Chat where IRIS opens a dispute for a card charge"></a><br><b><a href="https://github.com/yughiyami/factored-hackathon-2026-eris">IRIS</a></b><br>AI agent for bank disputes where written rules, not the model, decide about money. Built in a team of three.</td>
+<td valign="top"><a href="https://github.com/Q3son/rikuy-lab"><img src="img/rikuy.jpg" alt="Hologram of the digestive system in four views"></a><br><b><a href="https://github.com/Q3son/rikuy-lab">Rikuy Lab</a></b><br>Holographic science lab with an AI tutor for schools without a laboratory. Built with <a href="https://github.com/yughiyami">Daniel Marrón</a>.</td>
+</tr>
+</table>
 
-| Proyecto | Qué es |
-| --- | --- |
-| **WARPIN** | App social para universitarios, activa a nivel nacional en App Store y Google Play |
-| **GEOSENTRY** | Monitoreo geotécnico IoT para minería: nodos LoRa, alertas y panel web sin internet. Ganador de la Mec-Hackathon PERUMEC 2026 |
-| **RIMAY** | Control por voz sin internet para equipos mineros, integrable a PLC. *La voz pide, el PLC decide.* 2.º puesto en Innova Sur 2026 |
-| **Anovum** | Biochar y materiales para energía a partir de residuos agrícolas, con plataforma de trazabilidad. 1.er puesto en Innovathon Mollendo 2026 |
-| **Apps de salud** | Monitoreo del dolor en Android (en pruebas) y medición óptica de distancia pupilar con la cámara (en desarrollo) |
+More code: [minivan fleet control](https://github.com/Q3son/minivanes-control) (Next.js, Supabase), [TicketStorm](https://github.com/Q3son/ticketstorm) (C++17 concurrency, [live demo](https://q3son.github.io/demos/ticketstorm/)) and [BatVision](https://github.com/Q3son/BatVision) (haptic vest, C++ and ESP32).
 
-## Código abierto
+## Building now
 
-| Repositorio | Qué hace | Stack |
-| --- | --- | --- |
-| [**Rikuy Lab**](https://github.com/Q3son/rikuy-lab) | Laboratorio de ciencias holográfico con tutor de IA para colegios sin laboratorio | TypeScript, React, Three.js, Express |
-| [**IRIS**](https://github.com/yughiyami/factored-hackathon-2026-eris) | Agente de IA para reclamos bancarios, con reglas auditables. Proyecto en equipo ([demo](https://iris-bot-ta1u.onrender.com), tarda cerca de un minuto en despertar) | Python, FastAPI, scikit-learn, DuckDB |
-| [**Control de Minivanes**](https://github.com/Q3son/minivanes-control) | Cobros, gastos y mantenimientos por placa para una empresa de transporte | Next.js, TypeScript, Supabase |
-| [**Smart Factory Challenge**](https://github.com/Q3son/Concurso_PLC) | Línea de producción automatizada con panel web, para HRFEST 2026 | CODESYS, Factory I/O |
-| [**TicketStorm**](https://github.com/Q3son/ticketstorm) | Venta concurrente de entradas con visualizador de sincronización | C++17 |
-| [**BatVision**](https://github.com/Q3son/BatVision) | Chaleco háptico que avisa de obstáculos a personas con discapacidad visual | C++, Raspberry Pi, ESP32 |
+- **WARPIN**, a social app for university students, live across Peru. Co-founder and developer.
+- **GEOSENTRY**, ground monitoring for mines at US$36 to 68 per node. Co-founder and technical lead. Winner of the Mec-Hackathon at PERUMEC 2026.
+- **Anovum**, farm waste turned into biochar and energy materials. Founder. First place at Innovathon Mollendo 2026 and Wichariy 2026.
 
-## Reconocimientos
+I work mostly with TypeScript, React, Next.js, Node.js, Python, PostgreSQL, ESP32 and CODESYS.
 
-- 1.er puesto, **Innovathon Mollendo** 2026, con Anovum
-- 1.er puesto, programa **Wichariy** 2026 (incubadora JAKU, UNSA), con Anovum
-- 1.er puesto, **Mec-Hackathon PERUMEC** 2026, con GEOSENTRY
-- 1.er puesto, categoría Élite, **Cuscontest** 2026 (programación competitiva)
-- 2.º puesto, **Hackathon Innova Sur** 2026, con RIMAY
-- 2.º puesto, **Hackatón IDEA** 2026, con NEXO+
-- Puesto 378 de 8,682 equipos en **IEEEXtreme 20.0**, compitiendo solo
+<img src="https://raw.githubusercontent.com/Q3son/Q3son/output/contributions.svg" width="100%" alt="A robot arm placing my last year of GitHub contributions, week by week">
 
-## Stack
-
-- **Web y móvil:** TypeScript, React, Next.js, Node.js, Kotlin, React Native
-- **Datos y despliegue:** PostgreSQL, Supabase, Docker, GitHub Actions, Vercel
-- **IA:** agentes, Claude API, Python, MediaPipe, OpenCV
-- **Hardware e industria:** ESP32, LoRa, Raspberry Pi, PLC (CODESYS), KiCad
-
-**Certificaciones:** Aspire Leadership Program (Harvard), Scrum Fundamentals Certified, Six Sigma Yellow Belt, CS50 AI, PCAP
-
-## Contacto
-
-[LinkedIn](https://www.linkedin.com/in/edson-fabricio-subia-huaicane-708a22170) ·
-[Portafolio](https://q3son.github.io) ·
-edson_sh_9@hotmail.com
+<sub>Drawn every day by [a small script](scripts/contributions.mjs) that reads the GitHub API.</sub>

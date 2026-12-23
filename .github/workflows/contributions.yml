@@ -1,0 +1,27 @@
+name: Contribution graph
+on:
+  push:
+    branches: [main]
+    paths: [scripts/contributions.mjs, .github/workflows/contributions.yml]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p dist && node scripts/contributions.mjs "$GITHUB_REPOSITORY_OWNER" dist/contributions.svg
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish to the output branch
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contributions.svg
+          git commit -qm "Update contribution graph"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" output
