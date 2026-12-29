@@ -1,14 +1,17 @@
 // Draws the live modules: the readouts and the robot that places my last year of contributions.
 // No dependencies: GITHUB_TOKEN=... node scripts/live.mjs <login> <out dir>
 import { readFileSync, writeFileSync } from 'node:fs';
-import { C, belt, svg } from './kit.mjs';
+import { C, belt, glyph, svg } from './kit.mjs';
 
 const [login, dir, sample] = process.argv.slice(2);
 const REPOS = ['Concurso_PLC', 'rikuy-lab', 'ticketstorm', 'minivanes-control', 'BatVision', 'Q3son.github.io'];
 const MARKUP = ['HTML', 'CSS'];
 // GitHub reads the PLC sources (.st, IEC 61131-3 Structured Text) as Smalltalk.
 const NAMES = { Smalltalk: 'PLC (ST)' };
-const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
+const query = `query($login:String!){user(login:$login){createdAt
+  merged:pullRequests(states:MERGED){totalCount}
+  worked:repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST],includeUserRepositories:true){totalCount}
+  contributionsCollection{totalCommitContributions contributionCalendar{
   totalContributions weeks{contributionDays{contributionCount contributionLevel weekday date}}}}
   ${REPOS.map((r, i) => `r${i}:repository(name:"${r}"){languages(first:20){edges{size node{name}}}}`).join(' ')}}}`;
 
@@ -80,8 +83,17 @@ function readouts(user, W, X, right) {
       + `<text class="h" x="${x + 16}" y="${y + (wide ? 47 : 36)}" style="font-size:${wide ? 36 : 27}px;fill:${C.yellow}">${n}</text>`
       + `<text x="${x + (wide ? 16 : 88)}" y="${y + (wide ? 78 : 33)}" style="font-size:16px">${t}</text>`;
   });
+  // Second plate: what GitHub itself counts.
+  const hub = [[user.merged.totalCount, 'pull requests merged'], [user.contributionsCollection.totalCommitContributions, 'commits in a year'], [user.worked.totalCount, 'repositories worked on'], [user.createdAt.slice(0, 4), 'on GitHub since']];
+  const hy = wide ? 186 : 258, hh = wide ? 84 : 176;
+  out += `<rect x="${X}" y="${hy}" width="${w}" height="${hh}" rx="6" fill="${C.plate}" stroke="${C.edge}" stroke-width="2"/>` + glyph('github', wide ? X + 44 : X + 34, wide ? hy + 20 : hy + 14, wide ? 44 : 34)
+    + (wide ? '' : `<text class="h" x="${X + 62}" y="${hy + 38}" style="font-size:18px">On GitHub</text>`);
+  hub.forEach(([n, t], i) => {
+    const x = wide ? X + 96 + i * 166 : X + 16 + (i % 2) * 168, y = wide ? hy + 40 : hy + 84 + Math.floor(i / 2) * 58;
+    out += `<text class="h" x="${x}" y="${y}" style="font-size:25px">${n}</text><text x="${x}" y="${y + 23}" style="font-size:14px">${t}</text>`;
+  });
   const tone = [C.yellow, C.blue, '#5468e0', C.paper, '#ffe08a', '#3a4bc4'];
-  let y = wide ? 206 : 278, x = X;
+  let y = wide ? 304 : 466, x = X;
   out += `<text class="p" x="${X}" y="${y}" style="font-size:16px">${wide ? 'Programming languages in the public projects above' : 'Languages in the projects above'}</text>`;
   top.forEach(([, v], i) => { out += `<rect x="${x.toFixed(1)}" y="${y + 14}" width="${Math.max(v * w - 2, 1).toFixed(1)}" height="14" fill="${tone[i]}"/>`; x += v * w; });
   const per = wide ? 5 : 2;
@@ -90,7 +102,7 @@ function readouts(user, W, X, right) {
     out += `<rect x="${lx}" y="${ly - 10}" width="10" height="10" fill="${tone[i]}"/><text x="${lx + 16}" y="${ly}" style="font-size:15px">${k} ${Math.round(v * 100)}%</text>`;
   });
   const h = Math.ceil((y + 54 + (Math.ceil(top.length / per) - 1) * 25 + 20) / 30) * 30;
-  const label = `${dials.map((d) => d.join(' ')).join('. ')}. Languages: ${top.map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(', ')}`;
+  const label = `${hub.map((d) => d.join(' ')).join('. ')}. ${dials.map((d) => d.join(' ')).join('. ')}. Languages: ${top.map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(', ')}`;
   return svg(W, h, label, (wide ? belt(26, h, 44) : '') + out);
 }
 

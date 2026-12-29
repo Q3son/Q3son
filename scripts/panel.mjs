@@ -1,7 +1,7 @@
 // Draws the fixed modules of the control panel, each one in a wide and a phone size.
 // No dependencies: node scripts/panel.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { C, belt, image, lamp, lines, svg } from './kit.mjs';
+import { C, STEP, belt, glyph, image, lamp, lines, measure, robot, svg } from './kit.mjs';
 
 const W = 880, M = 390;
 const save = (name, wide, phone) => {
@@ -20,18 +20,19 @@ save('status',
     + `<text x="50" y="78" style="font-size:15.5px">Arequipa, Peru (UTC−5). English and Spanish</text>`, { top: true }));
 
 // Buttons share one drawing: "main" is the yellow one. Edges say which side of the panel frame they touch.
-function button(w, h, label, { main, left, right, bx, small, phone }) {
+function button(w, h, label, { main, left, right, bx, small, phone, icon }) {
   const side = small ? 12 : phone ? 22 : 34, gap = small ? 3 : 7, l = left ? (side === 34 ? 26 : side) : gap, r = right ? side : gap, x = bx || l;
   const inner = `${bx ? belt(26, h, 44) : ''}<rect x="${x}" y="6" width="${w - x - r}" height="${h - 20}" rx="6" fill="${main ? C.yellow : C.plate}" stroke="${main ? C.yellow : C.edge}" stroke-width="2"/>`
-    + `<text class="h" x="${(x + w - r) / 2}" y="${h / 2 + 2}" text-anchor="middle" style="font-size:${small ? 14 : 17}px;fill:${main ? C.ink : C.paper}">${label}</text>`;
+    + (icon ? glyph(icon, (x + w - r) / 2 - measure(label, 'title', 17) / 2 - 5, h / 2 - 13, 19, { fill: main ? C.ink : C.paper }) : '')
+    + `<text class="h" x="${(x + w - r) / 2 + (icon ? 13 : 0)}" y="${h / 2 + 2}" text-anchor="middle" style="font-size:${small ? 14 : 17}px;fill:${main ? C.ink : C.paper}">${label}</text>`;
   const s = svg(w, h, label, inner);
   const keep = [left && `M1.5 ${h}V0`, right && `M${w - 1.5} 0V${h}`].filter(Boolean).join('');
   return s.replace(/<path d="M1\.5 [^"]*" fill="none" stroke="#2a3aa8" stroke-width="3"\/>\n<\/svg>/, `${keep ? `<path d="${keep}" stroke="${C.edge}" stroke-width="3"/>` : ''}\n</svg>`);
 }
 
-const contact = ['Email me', 'Portfolio', 'CV', 'LinkedIn'];
-contact.forEach((label, i) => save(`contact-${i + 1}`,
-  button(W / 4, 66, label, { main: i === 0, left: i === 0, right: i === 3 }),
+const contact = [['Email me', 'mail'], ['Portfolio', 'globe'], ['CV', 'page'], ['LinkedIn', 'people']];
+contact.forEach(([label, icon], i) => save(`contact-${i + 1}`,
+  button(W / 4, 66, label, { icon, main: i === 0, left: i === 0, right: i === 3 }),
   button(M / 4, 58, label, { main: i === 0, left: i === 0, right: i === 3, small: true })));
 
 const stations = [
@@ -117,9 +118,7 @@ cards.forEach(([id, name, scene, wide, phone], i) => {
 });
 
 // The racks: what my projects run on.
-const ICONS = JSON.parse(readFileSync(new URL('icons.json', import.meta.url), 'utf8'));
 const LIGHT = '.on{opacity:0;animation:on 12s linear infinite}@keyframes on{0%,9%,100%{opacity:0}2%,5%{opacity:1}}';
-const glyph = (icon, x, y, size, tint) => `<path d="${ICONS[icon][0]}" fill="${(tint && ICONS[icon][1]) || C.paper}" transform="translate(${x - size / 2} ${y})scale(${(size / 24).toFixed(4)})"/>`;
 const said2 = (title, groups) => `${title}. ${groups.map(([g, , t]) => `${g}: ${t.map((e) => e[1]).join(', ')}`).join('. ')}`;
 
 const core = [
@@ -134,12 +133,13 @@ const more = [
   ['Vision and data', 'Vision, data', [['opencv', 'OpenCV'], ['ultralytics', 'YOLO'], ['tensorflow', 'LiteRT'], ['pytorch', 'PyTorch'], ['scikitlearn', 'scikit-learn'], ['pandas', 'pandas'], ['jupyter', 'Jupyter']]],
   ['AI and models', 'AI, models', [['claude', 'Claude API'], ['modelcontextprotocol', 'MCP'], ['huggingface', 'Hugging Face'], ['ollama', 'Ollama'], ['mlflow', 'MLflow'], ['numpy', 'NumPy'], ['polars', 'Polars']]],
   ['Back end', 'Back end', [['go', 'Go'], ['rust', 'Rust'], ['django', 'Django'], ['nestjs', 'NestJS'], ['graphql', 'GraphQL'], ['firebase', 'Firebase'], ['mongodb', 'MongoDB']]],
+  ['Databases', 'Databases', [['prisma', 'Prisma'], ['sqlite', 'SQLite'], ['neon', 'Neon'], ['turso', 'Turso'], ['appwrite', 'Appwrite'], ['convex', 'Convex'], ['mysql', 'MySQL']]],
   ['Cloud', 'Cloud', [['docker', 'Docker'], ['kubernetes', 'Kubernetes'], ['cloud', 'AWS'], ['vercel', 'Vercel'], ['railway', 'Railway'], ['githubactions', 'Actions'], ['turborepo', 'Turborepo']]],
   ['Hardware and 3D', 'Hardware, 3D', [['waves', 'LoRaWAN'], ['autodesk', 'Fusion 360'], ['cube', 'SolidWorks'], ['openscad', 'OpenSCAD'], ['freecad', 'FreeCAD'], ['bambulab', 'Bambu Lab'], ['blender', 'Blender']]],
 ];
 const tile = ([icon, name], x, y, w, h, size, font, i, tint) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${C.plate}" stroke="${C.slot}" stroke-width="2"/>`
   + (tint ? `<rect class="on" style="animation-delay:${(i * 0.5 - 12).toFixed(1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${C.yellow}" stroke-width="2.5"/>` : '')
-  + glyph(icon, x + w / 2, font ? y + (h - size - font - 5) / 2 : y + (h - size) / 2, size, tint)
+  + glyph(icon, x + w / 2, y + (h - size - font - 5) / 2, size, { tint })
   + (font ? `<text class="p" x="${x + w / 2}" y="${y + h - (h - size - font - 5) / 2 - 1}" text-anchor="middle" style="font-size:${font}px">${name}</text>` : '');
 
 function shelf(id, title, note, groups, wide, phone, tint) {
@@ -192,15 +192,29 @@ const wins = [
   ['book', 'blue', 'Harvard alumni', ['Aspire Leadership', 'Program']],
 ];
 const winLabel = 'Trophy case. ' + wins.map(([, , a, b]) => `${a}: ${b.join(' ')}`).join('. ');
-const SHINE = '.t{animation:hop 8s steps(1) infinite}@keyframes hop{0%{transform:translateY(-4px)}3%,100%{transform:none}}';
-const win = ([art, metal, a, b], i, x, y, w, h, fs) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${C.plate}" stroke="${C.edge}" stroke-width="2"/><g class="t" style="animation-delay:${i - 8}s">${pixels(art, metal, x + w / 2 - 27.5, y + 14, 5)}</g>`
-  + `<text class="h" x="${x + w / 2}" y="${y + 95}" text-anchor="middle" style="font-size:${fs + 1.5}px;fill:${metal === 'gold' ? C.yellow : C.paper}">${a}</text>`
-  + b.map((t, k) => `<text x="${x + w / 2}" y="${y + 116 + k * 18}" text-anchor="middle" style="font-size:${fs}px">${t}</text>`).join('');
+// Every cup hops when its turn comes, a glint crosses the metal and two sparks pop beside it.
+const SHOW = `.t{animation:hop 8s ease-out infinite}.glint{animation:glint 8s linear infinite}.sp{opacity:0;animation:spark 8s steps(1) infinite}
+@keyframes hop{0%,9%,100%{transform:none}2.5%{transform:translateY(-9px)}5%{transform:none}7%{transform:translateY(-3px)}}
+@keyframes glint{0%,3%{transform:translateX(-50px)}13%,100%{transform:translateX(80px)}}
+@keyframes spark{0%,100%{opacity:0}4%{opacity:1}7%{opacity:0}10%{opacity:1}14%{opacity:0}}
+.walk{animation:walk 26s linear -9s infinite}@keyframes walk{to{transform:translateX(var(--go))}}${STEP}`;
+const spark = (x, y, p, wait) => `<path class="sp" style="animation-delay:${wait}s" d="M${x} ${y - p}h${p}v${p}h${p}v${p}h${-p}v${p}h${-p}v${-p}h${-p}v${-p}h${p}z" fill="#fff1c2" shape-rendering="crispEdges"/>`;
+const win = ([art, metal, a, b], i, x, y, w, h, fs) => {
+  const px = x + w / 2 - 27.5, py = y + 16, wait = i - 8;
+  const shape = ART[art].map((r, j) => [...r].map((c, n) => (c === '.' || (art === 'cup' && c === 'b') ? '' : `M${px + n * 5} ${py + j * 5}h5v5h-5z`)).join('')).join('');
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${C.plate}" stroke="${metal === 'gold' ? '#8a6d1f' : C.edge}" stroke-width="2"/>`
+    + `<clipPath id="k${i}"><path d="${shape}"/></clipPath><g class="t" style="animation-delay:${wait}s">${pixels(art, metal, px, py, 5)}<g clip-path="url(#k${i})"><path class="glint" style="animation-delay:${wait}s" d="M${px} ${py}h12l-20 55h-12z" fill="#fff" fill-opacity=".75"/></g></g>`
+    + spark(px - 18, py + 12, 4, wait) + spark(px + 68, py + 26, 4, wait + 0.3) + spark(px + 60, py - 2, 3, wait + 0.6)
+    + `<text class="h" x="${x + w / 2}" y="${y + 97}" text-anchor="middle" style="font-size:${fs + 1.5}px;fill:${metal === 'gold' ? C.yellow : C.paper}">${a}</text>`
+    + b.map((t, k) => `<text x="${x + w / 2}" y="${y + 117 + k * 18}" text-anchor="middle" style="font-size:${fs}px">${t}</text>`).join('');
+};
+// The robot walks along the top of the case, bringing the next cup.
+const walker = (from, to, ground) => `<svg x="${from}" y="${ground - 32}" width="${to - from}" height="32" overflow="hidden"><g class="walk" style="--go:${to - from + 40}px"><g transform="translate(-36 4)">${robot(4, 'cup')}</g></g></svg>`;
 save('wins',
-  svg(W, 420, winLabel, belt(26, 420, 44) + `<text class="h" x="94" y="54" style="font-size:24px">Trophy case</text>`
-    + wins.map((e, i) => win(e, i, 94 + (i % 4) * 190.7, 78 + Math.floor(i / 4) * 164, 180, 152, 14.5)).join(''), { css: SHINE }),
-  svg(M, 726, winLabel, `<text class="h" x="22" y="42" style="font-size:22px">Trophy case</text>`
-    + wins.map((e, i) => win(e, i, 22 + (i % 2) * 177, 62 + Math.floor(i / 2) * 163, 169, 153, 15)).join(''), { css: SHINE }));
+  svg(W, 420, winLabel, belt(26, 420, 44) + `<text class="h" x="94" y="54" style="font-size:24px">Trophy case</text>` + walker(270, 846, 77)
+    + wins.map((e, i) => win(e, i, 94 + (i % 4) * 190.7, 78 + Math.floor(i / 4) * 164, 180, 152, 14.5)).join(''), { css: SHOW }),
+  svg(M, 726, winLabel, `<text class="h" x="22" y="42" style="font-size:22px">Trophy case</text>` + walker(170, 368, 61)
+    + wins.map((e, i) => win(e, i, 22 + (i % 2) * 177, 62 + Math.floor(i / 2) * 163, 169, 153, 15)).join(''), { css: SHOW }));
 
 const building = [
   ['WARPIN', ['Social app for university', 'students, live across Peru.', 'Co-founder and developer.'], ['Social app for university students, live', 'across Peru. Co-founder and developer.']],

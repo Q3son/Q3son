@@ -1,7 +1,7 @@
 // Closes the panel with a pixel drawing of Arequipa at night: the Misti, the sillar arches and a late robot.
 // No dependencies: node scripts/city.mjs
 import { writeFileSync } from 'node:fs';
-import { C, svg } from './kit.mjs';
+import { C, STEP, robot, svg } from './kit.mjs';
 
 const P = 5, ROWS = 50;
 const SKY = ['#020a3a', '#04104a', '#07175c', '#0b2070', '#122b86'];
@@ -85,9 +85,8 @@ function scene(cols, mid) {
   const sprite = (rows, key) => rows.map((r, y) => [...r].map((c, sx) => (key[c] ? `<rect x="${sx * P}" y="${y * P}" width="${P + 0.3}" height="${P + 0.3}" fill="${key[c]}"/>` : '')).join('')).join('');
   const key = { w: '#f4f6ff', b: '#1c2f9f', y: C.yellow, k: '#020a3a', s: '#c3cbf2', r: '#ff5a4f', g: C.green, o: '#c98f0a' };
   const van = sprite(['.wwwwwwwwww...', '.wbbwbbwbbw..', '.wbbwbbwbbbw.', 'rwwwwwwwwwwww', 'ryyyyyyyyyyyy', '.wkkwwwwwkkww', '..kk.....kk..'], key);
-  const bot = (legs) => sprite(['..r.....', '.www....', '.wkgw...', '.www.yyy', 'sssssyoy', '.sss.yyy', legs], key);
   out(`<g class="van"><g transform="translate(${-16 * P} ${41 * P})">${van}</g></g>`);
-  out(`<g class="bot"><g transform="translate(${-10 * P} ${43 * P})"><g class="a">${bot('.k.k....')}</g><g class="b">${bot('..kk....')}</g></g></g>`);
+  out(`<g class="bot"><g transform="translate(${-10 * P} ${43 * P})">${robot(P)}</g></g>`);
   return px.join('');
 }
 
@@ -95,8 +94,8 @@ function draw(W, cols, mid, big) {
   const H = ROWS * P + 52, span = (cols + 30) * P;
   const css = `.star{animation:tw 5s steps(2) infinite}.win{animation:win 14s steps(1) infinite}
 .van{animation:drive 13s steps(${cols + 30}) infinite}.bot{animation:drive 34s steps(${cols + 30}) -14s infinite}
-.a{animation:step .5s steps(1) infinite}.b{animation:step .5s steps(1) -.25s infinite}
-@keyframes tw{50%{opacity:.25}}@keyframes win{0%,68%{opacity:1}69%,100%{opacity:.12}}@keyframes drive{to{transform:translateX(${span}px)}}@keyframes step{0%{opacity:1}50%,100%{opacity:0}}`;
+${STEP}
+@keyframes tw{50%{opacity:.25}}@keyframes win{0%,68%{opacity:1}69%,100%{opacity:.12}}@keyframes drive{to{transform:translateX(${span}px)}}`;
   const body = `<svg width="${W}" height="${ROWS * P}" viewBox="0 0 ${cols * P} ${ROWS * P}" preserveAspectRatio="xMidYMin slice"><g shape-rendering="crispEdges">${scene(cols, mid)}</g></svg>`
     + `<text class="h" x="${big ? 34 : 22}" y="${ROWS * P + 33}" style="font-size:${big ? 18 : 16}px">Made in Arequipa, Peru</text>`
     + (big ? `<text x="${W - 34}" y="${ROWS * P + 33}" text-anchor="end" style="font-size:16px">Tell me what you need built</text>` : '');
