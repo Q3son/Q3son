@@ -4,27 +4,45 @@ I'm Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web a
 
 **I take freelance and remote work, in English and Spanish (UTC−5).** Tell me what you need built at [edson_sh_9@hotmail.com](mailto:edson_sh_9@hotmail.com), or read my [CV](https://q3son.github.io/Edson_Subia_CV_EN.pdf) and [LinkedIn](https://www.linkedin.com/in/edson-fabricio-subia-huaicane-708a22170).
 
-## Selected work
+<p align="center">
+<a href="https://q3son.github.io"><picture><source media="(max-width: 767px)" srcset="img/panel/status-m.svg"><img src="img/panel/status.svg" width="100%" align="top" alt="Open to freelance and remote work. Arequipa, Peru, UTC−5. English and Spanish."></picture></a>
+<a href="mailto:edson_sh_9@hotmail.com"><picture><source media="(max-width: 767px)" srcset="img/panel/contact-1-m.svg"><img src="img/panel/contact-1.svg" width="25%" align="top" alt="Email me"></picture></a><a href="https://q3son.github.io"><picture><source media="(max-width: 767px)" srcset="img/panel/contact-2-m.svg"><img src="img/panel/contact-2.svg" width="25%" align="top" alt="Portfolio"></picture></a><a href="https://q3son.github.io/Edson_Subia_CV_EN.pdf"><picture><source media="(max-width: 767px)" srcset="img/panel/contact-3-m.svg"><img src="img/panel/contact-3.svg" width="25%" align="top" alt="CV"></picture></a><a href="https://www.linkedin.com/in/edson-fabricio-subia-huaicane-708a22170"><picture><source media="(max-width: 767px)" srcset="img/panel/contact-4-m.svg"><img src="img/panel/contact-4.svg" width="25%" align="top" alt="LinkedIn"></picture></a>
+<a href="https://q3son.github.io/demos/smart-factory/?view=3d"><picture><source media="(max-width: 767px)" srcset="img/panel/factory-m.svg"><img src="img/panel/factory.svg" width="100%" align="top" alt="Smart Factory. Runs in your browser. PLC program, control panel and digital twin of a sorting cell with 28 sensors."></picture></a>
+<a href="https://q3son.github.io/demos/smart-factory/?view=3d"><picture><source media="(max-width: 767px)" srcset="img/panel/factory-1-m.svg"><img src="img/panel/factory-1.svg" width="50%" align="top" alt="Run the factory"></picture></a><a href="https://github.com/Q3son/Concurso_PLC"><picture><source media="(max-width: 767px)" srcset="img/panel/factory-2-m.svg"><img src="img/panel/factory-2.svg" width="50%" align="top" alt="Read the code"></picture></a>
+<a href="https://ciclatambo.vercel.app/demo"><picture><source media="(max-width: 767px)" srcset="img/panel/ciclatambo-m.svg"><img src="img/panel/ciclatambo.svg" width="100%" align="top" alt="CiclaTambo. Demo online. Tracks rice straw from the field to a public seal that proves it was not burned. First place at Innovathon Mollendo 2026, in a team of five."></picture></a>
+<a href="https://ciclatambo.vercel.app/demo"><picture><source media="(max-width: 767px)" srcset="img/panel/ciclatambo-1-m.svg"><img src="img/panel/ciclatambo-1.svg" width="50%" align="top" alt="Follow a batch"></picture></a><a href="https://q3son.github.io/#ciclatambo"><picture><source media="(max-width: 767px)" srcset="img/panel/ciclatambo-2-m.svg"><img src="img/panel/ciclatambo-2.svg" width="50%" align="top" alt="See the project"></picture></a>
+<a href="https://q3son.github.io/#pain"><picture><source media="(max-width: 767px)" srcset="img/panel/pain-m.svg"><img src="img/panel/pain.svg" width="100%" align="top" alt="Pain assessment app. In testing with simulated patients. Offline Android app that reminds nurses to reassess pain and alerts the doctor. 191 automated tests."></picture></a>
+<a href="https://q3son.github.io/#pain"><picture><source media="(max-width: 767px)" srcset="img/panel/pain-1-m.svg"><img src="img/panel/pain-1.svg" width="100%" align="top" alt="See how it works"></picture></a>
+<a href="https://iris-bot-ta1u.onrender.com"><picture><source media="(max-width: 767px)" srcset="img/panel/iris-m.svg"><img src="img/panel/iris.svg" width="100%" align="top" alt="IRIS. Online, takes a minute to wake. AI agent for bank disputes. Written rules, not the model, decide about money, identity and permissions. Built in a team of three."></picture></a>
+<a href="https://iris-bot-ta1u.onrender.com"><picture><source media="(max-width: 767px)" srcset="img/panel/iris-1-m.svg"><img src="img/panel/iris-1.svg" width="50%" align="top" alt="Talk to IRIS"></picture></a><a href="https://github.com/yughiyami/factored-hackathon-2026-eris"><picture><source media="(max-width: 767px)" srcset="img/panel/iris-2-m.svg"><img src="img/panel/iris-2.svg" width="50%" align="top" alt="Read the code"></picture></a>
+<a href="https://github.com/Q3son?tab=repositories"><picture><source media="(max-width: 767px)" srcset="img/panel/more-m.svg"><img src="img/panel/more.svg" width="100%" align="top" alt="More code"></picture></a>
+<a href="https://github.com/Q3son/rikuy-lab"><picture><source media="(max-width: 767px)" srcset="img/panel/rikuy-m.svg"><img src="img/panel/rikuy.svg" width="100%" align="top" alt="Rikuy Lab: a holographic science lab with an AI tutor"></picture></a>
+<a href="https://github.com/Q3son/ticketstorm"><picture><source media="(max-width: 767px)" srcset="img/panel/ticketstorm-m.svg"><img src="img/panel/ticketstorm.svg" width="100%" align="top" alt="TicketStorm: how C++17 threads compete for the same tickets"></picture></a>
+<a href="https://github.com/Q3son/minivanes-control"><picture><source media="(max-width: 767px)" srcset="img/panel/minivans-m.svg"><img src="img/panel/minivans.svg" width="100%" align="top" alt="Minivan fleet control: payments, expenses and maintenance"></picture></a>
+<a href="https://github.com/Q3son/BatVision"><picture><source media="(max-width: 767px)" srcset="img/panel/batvision-m.svg"><img src="img/panel/batvision.svg" width="100%" align="top" alt="BatVision: a vest that warns by vibration"></picture></a>
+<a href="https://q3son.github.io"><picture><source media="(max-width: 767px)" srcset="img/panel/building-m.svg"><img src="img/panel/building.svg" width="100%" align="top" alt="Building now: WARPIN, GEOSENTRY and Anovum. Details in the text version below."></picture></a>
+<a href="https://github.com/Q3son?tab=repositories"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Q3son/Q3son/panel/readouts-m.svg"><img src="https://raw.githubusercontent.com/Q3son/Q3son/panel/readouts.svg" width="100%" align="top" alt="Readouts: active days, contributions in 30 days, IEEEXtreme rank 378 of 8,682 and languages"></picture></a>
+<a href="https://github.com/Q3son"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Q3son/Q3son/panel/floor-m.svg"><img src="https://raw.githubusercontent.com/Q3son/Q3son/panel/floor.svg" width="100%" align="top" alt="A robot arm placing my last year of GitHub contributions, week by week"></picture></a>
+</p>
 
-<table>
-<tr>
-<td width="50%" valign="top"><a href="https://q3son.github.io/demos/smart-factory/?view=3d"><img src="img/factory.webp" alt="Operator panel with a red emergency stop button in front of the factory cell"></a><br><b><a href="https://github.com/Q3son/Concurso_PLC">Smart Factory</a></b><br>PLC program, control panel and digital twin of a sorting cell with 28 sensors. <a href="https://q3son.github.io/demos/smart-factory/?view=3d">Run it in your browser</a>.</td>
-<td width="50%" valign="top"><a href="https://ciclatambo.vercel.app/demo"><img src="img/ciclatambo.webp" alt="A straw bale with a QR seal next to a phone listing the ten stages of a batch"></a><br><b><a href="https://q3son.github.io/#ciclatambo">CiclaTambo</a></b><br>Tracks rice straw from the field to a public seal that proves it was not burned. First place at Innovathon Mollendo 2026, in a team of five. <a href="https://ciclatambo.vercel.app/demo">Follow a batch</a>.</td>
-</tr>
-<tr>
-<td valign="top"><a href="https://q3son.github.io/#pain"><img src="img/pain.webp" alt="Phone with the pain scale from 0 to 10 raised as keys"></a><br><b><a href="https://q3son.github.io/#pain">Pain assessment app</a></b><br>Offline Android app that reminds nurses to reassess pain and alerts the doctor. Prototype in testing with simulated patients and 191 automated tests.</td>
-<td valign="top"><a href="https://github.com/yughiyami/factored-hackathon-2026-eris"><img src="img/iris.webp" alt="Phone with a chat where IRIS handles a disputed card charge"></a><br><b><a href="https://github.com/yughiyami/factored-hackathon-2026-eris">IRIS</a></b><br>AI agent for bank disputes. Written rules, not the model, decide about money, identity and permissions. Built in a team of three. <a href="https://iris-bot-ta1u.onrender.com">Try it</a> (takes a minute to wake).</td>
-</tr>
-</table>
+<details>
+<summary>The same panel as plain text</summary>
 
-### More code
+**Selected work**
+
+- [Smart Factory](https://github.com/Q3son/Concurso_PLC): PLC program, control panel and digital twin of a sorting cell with 28 sensors. [Run it](https://q3son.github.io/demos/smart-factory/?view=3d).
+- [CiclaTambo](https://q3son.github.io/#ciclatambo): tracks rice straw from the field to a public seal that proves it was not burned. First place at Innovathon Mollendo 2026, in a team of five. [Follow a batch](https://ciclatambo.vercel.app/demo).
+- [Pain assessment app](https://q3son.github.io/#pain): offline Android app that reminds nurses to reassess pain and alerts the doctor. Prototype in testing with simulated patients and 191 automated tests.
+- [IRIS](https://github.com/yughiyami/factored-hackathon-2026-eris): AI agent for bank disputes. Written rules, not the model, decide about money, identity and permissions. Built in a team of three. [Try it](https://iris-bot-ta1u.onrender.com).
+
+**More code**
 
 - [Rikuy Lab](https://github.com/Q3son/rikuy-lab): a holographic science lab with an AI tutor for schools without a laboratory. TypeScript, React and Three.js, with [Daniel Marrón](https://github.com/yughiyami).
 - [TicketStorm](https://github.com/Q3son/ticketstorm): shows step by step how C++17 threads compete for the same tickets. [Watch it run](https://q3son.github.io/demos/ticketstorm/).
 - [Minivan fleet control](https://github.com/Q3son/minivanes-control): payments, expenses and maintenance by license plate. Next.js and Supabase.
 - [BatVision](https://github.com/Q3son/BatVision): a vest that warns people with visual impairments about obstacles through vibration. C++, Raspberry Pi and ESP32.
 
-## Building now
+**Building now**
 
 - **WARPIN**, a social app for university students, live across Peru. Co-founder and developer.
 - **GEOSENTRY**, ground monitoring for mines at US$36 to 68 per node. Co-founder and technical lead. Winner of the Mec-Hackathon at PERUMEC 2026.
@@ -32,6 +50,6 @@ I'm Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web a
 
 I work mostly with TypeScript, React, Next.js, Node.js, Python, PostgreSQL, ESP32 and CODESYS.
 
-<img src="https://raw.githubusercontent.com/Q3son/Q3son/output/contributions.svg" width="100%" alt="A robot arm placing my last year of GitHub contributions, week by week">
+</details>
 
-<sub>Drawn every day by [a small script](scripts/contributions.mjs) that reads the GitHub API.</sub>
+<sub>I draw this panel with [small scripts](scripts). The readouts and the robot update every day from the GitHub API.</sub>
