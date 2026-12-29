@@ -57,7 +57,7 @@ function floor(cal, W, X, right, weeks, bottomBelt) {
     + `<rect x="${bottomBelt ? 26 : X}" y="78" width="${W - right - (bottomBelt ? 26 : X)}" height="4" fill="${C.edge}"/>`
     + `<g fill="${C.slot}">${empty}</g>${filled}`
     + `<g class="arm"><rect x="${mid - 13}" y="66" width="26" height="17" rx="2" fill="${C.yellow}"/><g class="grip"><rect x="${mid - 2.5}" y="83" width="5" height="17" fill="${C.yellow}"/><path d="M${mid - 9} 110v-10h18v10" fill="none" stroke="${C.yellow}" stroke-width="3.5"/></g></g>`;
-  return svg(W, h, title, body, { bottom: true, css });
+  return svg(W, h, title, body, { css });
 }
 
 function readouts(user, W, X, right) {
@@ -71,7 +71,7 @@ function readouts(user, W, X, right) {
   if (rest > 0.005) top.push(['Other', rest]);
 
   const wide = W > 500, w = W - X - right, gap = 14;
-  const dials = [[String(month), 'contributions in 30 days'], ['378', 'of 8,682 teams, IEEEXtreme'], ['3', 'first places in 2026']];
+  const dials = [[String(month), 'contributions in 30 days'], ['378', 'of 8,682 teams, IEEEXtreme'], ['4', 'first places in 2026']];
   const cw = wide ? (w - gap * 2) / 3 : w, ch = wide ? 98 : 54;
   let out = `<text class="h" x="${X}" y="${wide ? 52 : 44}" style="font-size:${wide ? 24 : 22}px">Readouts</text>`;
   dials.forEach(([n, t], i) => {
