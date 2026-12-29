@@ -6,6 +6,8 @@ import { C, belt, svg } from './kit.mjs';
 const [login, dir, sample] = process.argv.slice(2);
 const REPOS = ['Concurso_PLC', 'rikuy-lab', 'ticketstorm', 'minivanes-control', 'BatVision', 'Q3son.github.io'];
 const MARKUP = ['HTML', 'CSS'];
+// GitHub reads the PLC sources (.st, IEC 61131-3 Structured Text) as Smalltalk.
+const NAMES = { Smalltalk: 'PLC (ST)' };
 const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
   totalContributions weeks{contributionDays{contributionCount contributionLevel weekday date}}}}
   ${REPOS.map((r, i) => `r${i}:repository(name:"${r}"){languages(first:20){edges{size node{name}}}}`).join(' ')}}}`;
@@ -60,17 +62,16 @@ function floor(cal, W, X, right, weeks, bottomBelt) {
 
 function readouts(user, W, X, right) {
   const days = user.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays);
-  const active = days.filter((d) => d.contributionCount).length;
   const month = days.slice(-30).reduce((s, d) => s + d.contributionCount, 0);
   const size = {};
-  REPOS.forEach((_, i) => user[`r${i}`]?.languages.edges.filter((e) => !MARKUP.includes(e.node.name)).forEach((e) => { size[e.node.name] = (size[e.node.name] ?? 0) + e.size; }));
+  REPOS.forEach((_, i) => user[`r${i}`]?.languages.edges.filter((e) => !MARKUP.includes(e.node.name)).forEach((e) => { const name = NAMES[e.node.name] ?? e.node.name; size[name] = (size[name] ?? 0) + e.size; }));
   const all = Object.values(size).reduce((a, b) => a + b, 0);
   const top = Object.entries(size).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => [k, v / all]);
   const rest = 1 - top.reduce((s, [, v]) => s + v, 0);
   if (rest > 0.005) top.push(['Other', rest]);
 
   const wide = W > 500, w = W - X - right, gap = 14;
-  const dials = [[String(active), 'active days in a year'], [String(month), 'contributions in 30 days'], ['378', 'of 8,682 teams, IEEEXtreme']];
+  const dials = [[String(month), 'contributions in 30 days'], ['378', 'of 8,682 teams, IEEEXtreme'], ['3', 'first places in 2026']];
   const cw = wide ? (w - gap * 2) / 3 : w, ch = wide ? 98 : 54;
   let out = `<text class="h" x="${X}" y="${wide ? 52 : 44}" style="font-size:${wide ? 24 : 22}px">Readouts</text>`;
   dials.forEach(([n, t], i) => {
