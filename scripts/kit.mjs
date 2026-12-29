@@ -9,8 +9,25 @@ export const C = {
   panel: '#020a3a', plate: '#0a1759', edge: '#2a3aa8', slot: '#14238a',
   paper: '#f4f6ff', soft: '#c3cbf2', yellow: '#ffc21a', blue: '#8f9dff', green: '#4fd68a', ink: '#0c1238',
 };
+const ICONS = JSON.parse(readFileSync(new URL('icons.json', import.meta.url), 'utf8'));
+// An icon centred on x; tint uses the brand colour when it reads well on the panel.
+export const glyph = (icon, x, y, size, { tint, fill } = {}) =>
+  `<path d="${ICONS[icon][0]}" fill="${fill ?? ((tint && ICONS[icon][1]) || C.paper)}" transform="translate(${x - size / 2} ${y})scale(${(size / 24).toFixed(4)})"/>`;
+
+// The house robot, 8 x 7 pixels, carrying a box or a cup. It walks with the .a and .b frames.
+const LOAD = { box: ['   ', '   ', '   ', 'yyy', 'yoy', 'yyy'], cup: ['   ', '   ', 'yyy', 'yyo', '.y.', 'yyy'] };
+export function robot(p, load = 'box') {
+  const key = { w: '#f4f6ff', k: '#020a3a', s: '#c3cbf2', r: '#ff5a4f', g: C.green, y: C.yellow, o: '#c98f0a' };
+  const body = ['..r..', '.www.', '.wkgw', '.www.', 'sssss', '.sss.'].map((r, i) => r + LOAD[load][i]);
+  const frame = (legs) => [...body, legs].map((r, y) => [...r].map((c, x) => (key[c] ? `<rect x="${x * p}" y="${y * p}" width="${p + 0.3}" height="${p + 0.3}" fill="${key[c]}"/>` : '')).join('')).join('');
+  return `<g class="a">${frame('.k.k....')}</g><g class="b">${frame('..kk....')}</g>`;
+}
+export const STEP = '.a{animation:step .5s steps(1) infinite}.b{animation:step .5s steps(1) -.25s infinite}@keyframes step{0%{opacity:1}50%,100%{opacity:0}}';
+
 export const image = (p) => `data:image/webp;base64,${b64('../' + p)}`;
 export const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+export const measure = (s, face, size) => [...s].reduce((n, c) => n + GLYPHS[face][c][0], 0) * size / 1000;
 
 export const lines = (rows, x, y, step, attrs = '') =>
   rows.map((r, i) => `<text x="${x}" y="${y + i * step}" ${attrs}>${esc(r)}</text>`).join('');
