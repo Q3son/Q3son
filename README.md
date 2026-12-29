@@ -22,6 +22,7 @@ I'm Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web a
 <a href="https://q3son.github.io"><picture><source media="(max-width: 767px)" srcset="img/panel/building-m.svg"><img src="img/panel/building.svg" width="100%" align="top" alt="Building now: WARPIN, GEOSENTRY and Anovum. Details in the text version below."></picture></a>
 <a href="https://github.com/Q3son?tab=repositories"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Q3son/Q3son/panel/readouts-m.svg"><img src="https://raw.githubusercontent.com/Q3son/Q3son/panel/readouts.svg" width="100%" align="top" alt="Readouts: contributions in 30 days, IEEEXtreme rank 378 of 8,682, three first places in 2026 and languages"></picture></a>
 <a href="https://github.com/Q3son"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/Q3son/Q3son/panel/floor-m.svg"><img src="https://raw.githubusercontent.com/Q3son/Q3son/panel/floor.svg" width="100%" align="top" alt="A robot arm placing my last year of GitHub contributions, week by week"></picture></a>
+<a href="mailto:edson_sh_9@hotmail.com"><picture><source media="(max-width: 767px)" srcset="img/panel/city-m.svg"><img src="img/panel/city.svg" width="100%" align="top" alt="Pixel drawing of Arequipa at night: the Misti volcano, the cathedral, a minivan and a small robot carrying a box. Made in Arequipa, Peru."></picture></a>
 </p>
 
 <details>

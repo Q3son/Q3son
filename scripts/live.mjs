@@ -57,7 +57,7 @@ function floor(cal, W, X, right, weeks, bottomBelt) {
     + `<rect x="${bottomBelt ? 26 : X}" y="78" width="${W - right - (bottomBelt ? 26 : X)}" height="4" fill="${C.edge}"/>`
     + `<g fill="${C.slot}">${empty}</g>${filled}`
     + `<g class="arm"><rect x="${mid - 13}" y="66" width="26" height="17" rx="2" fill="${C.yellow}"/><g class="grip"><rect x="${mid - 2.5}" y="83" width="5" height="17" fill="${C.yellow}"/><path d="M${mid - 9} 110v-10h18v10" fill="none" stroke="${C.yellow}" stroke-width="3.5"/></g></g>`;
-  return svg(W, h, title, body, { bottom: true, css });
+  return svg(W, h, title, body, { css });
 }
 
 function readouts(user, W, X, right) {
