@@ -50,7 +50,7 @@ export function belt(x, h, w) {
     + `<path d="M${x} 0v${h}M${x + w} 0v${h}" stroke="${C.edge}" stroke-width="3"/><rect x="${x}" width="${w}" height="5" fill="${C.edge}"/>`;
 }
 
-export function svg(w, h, label, body, { top = false, bottom = false, css = '' } = {}) {
+export function svg(w, h, label, body, { top = false, bottom = false, side = false, css = '' } = {}) {
   const r = 14, a = top ? r : 0, b = bottom ? r : 0;
   const outline = (i) => `M${i} ${h - b}V${a}${top ? `Q${i} ${i} ${a} ${i}H${w - a}Q${w - i} ${i} ${w - i} ${a}` : `M${w - i} 0`}V${h - b}`
     + (bottom ? `Q${w - i} ${h - i} ${w - b} ${h - i}H${b}Q${i} ${h - i} ${i} ${h - b}` : '');
@@ -65,7 +65,7 @@ ${css}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 ${top || bottom ? clip : ''}<g${top || bottom ? ' clip-path="url(#c)"' : ''}><rect width="${w}" height="${h}" fill="${C.panel}" shape-rendering="crispEdges"/>${outlines(body)}</g>
-<path d="${outline(1.5)}" fill="none" stroke="${C.edge}" stroke-width="3"/>
+${side ? '' : `<path d="${outline(1.5)}" fill="none" stroke="${C.edge}" stroke-width="3"/>`}
 </svg>
 `;
 }
