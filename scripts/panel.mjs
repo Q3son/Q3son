@@ -116,33 +116,91 @@ cards.forEach(([id, name, scene, wide, phone], i) => {
       + `<text class="h" x="${left ? 22 : 5}" y="128" style="font-size:${name.length > 14 ? 14 : 16}px">${name}</text>` + lines(phone, left ? 22 : 5, 148, 18, 'style="font-size:14px"') + frame(M / 2, 196, left), { side: true, css: MOTION }));
 });
 
-// The rack: what I work with, grouped by the kind of work.
+// The racks: what my projects run on.
 const ICONS = JSON.parse(readFileSync(new URL('icons.json', import.meta.url), 'utf8'));
-const rack = [
-  ['Web', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['astro', 'Astro'], ['threedotjs', 'Three.js'], ['tailwindcss', 'Tailwind']]],
-  ['Mobile', [['react', 'React Native'], ['expo', 'Expo'], ['kotlin', 'Kotlin'], ['android', 'Android'], ['mediapipe', 'MediaPipe'], ['sqlite', 'SQLite']]],
-  ['Backend and AI', [['nodedotjs', 'Node.js'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['postgresql', 'PostgreSQL'], ['supabase', 'Supabase'], ['googlegemini', 'Gemini API']]],
-  ['Industry and IoT', [['ladder', 'CODESYS'], ['conveyor', 'Factory I/O'], ['cplusplus', 'C++'], ['espressif', 'ESP32'], ['raspberrypi', 'Raspberry Pi'], ['arduino', 'Arduino']]],
-  ['Tools', [['git', 'Git'], ['githubactions', 'Actions'], ['vitest', 'Vitest'], ['vite', 'Vite'], ['blender', 'Blender'], ['docker', 'Docker']]],
-];
-const tile = ([icon, name], x, y, w, h, i) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${C.plate}" stroke="${C.slot}" stroke-width="2"/>`
-  + `<rect class="on" style="animation-delay:${(i * 0.4 - 12).toFixed(1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${C.yellow}" stroke-width="2.5"/>`
-  + `<path d="${ICONS[icon]}" fill="${C.paper}" transform="translate(${x + w / 2 - 14} ${y + 13})scale(1.1667)"/>`
-  + `<text class="p" x="${x + w / 2}" y="${y + h - 12}" text-anchor="middle" style="font-size:14px">${name}</text>`;
 const LIGHT = '.on{opacity:0;animation:on 12s linear infinite}@keyframes on{0%,9%,100%{opacity:0}2%,5%{opacity:1}}';
-const tools = `What I work with. ${rack.map(([g, t]) => `${g}: ${t.map((e) => e[1]).join(', ')}`).join('. ')}`;
-const SHORT = { 'Backend and AI': 'Backend, AI', 'Industry and IoT': 'Industrial' };
-const tw = 98, th = 70, sx = 846 - 6 * tw - 5 * 8;
-let row = 62;
-const phoneRack = rack.map(([g, t], r) => {
-  const out = `<text class="h" x="22" y="${row + 16}" style="font-size:17px">${g}</text>` + t.map((e, c) => tile(e, 22 + (c % 3) * 117.5, row + 28 + Math.floor(c / 3) * 78, 111, 70, r * 6 + c)).join('');
-  row += 28 + 156 + 16;
-  return out;
-}).join('');
-save('tools',
-  svg(W, 480, tools, belt(26, 480, 44) + `<text class="h" x="94" y="56" style="font-size:24px">What I work with</text>`
-    + rack.map(([g, t], r) => `<text class="h" x="94" y="${80 + r * 78 + 41}" style="font-size:16px">${SHORT[g] ?? g}</text>` + t.map((e, c) => tile(e, sx + c * (tw + 8), 80 + r * 78, tw, th, r * 6 + c)).join('')).join(''), { css: LIGHT }),
-  svg(M, row, tools, `<text class="h" x="22" y="42" style="font-size:22px">What I work with</text>` + phoneRack, { css: LIGHT }));
+const glyph = (icon, x, y, size, tint) => `<path d="${ICONS[icon][0]}" fill="${(tint && ICONS[icon][1]) || C.paper}" transform="translate(${x - size / 2} ${y})scale(${(size / 24).toFixed(4)})"/>`;
+const said2 = (title, groups) => `${title}. ${groups.map(([g, , t]) => `${g}: ${t.map((e) => e[1]).join(', ')}`).join('. ')}`;
+
+const core = [
+  ['Web', 'Web', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['astro', 'Astro'], ['threedotjs', 'Three.js'], ['tailwindcss', 'Tailwind']]],
+  ['Mobile', 'Mobile', [['react', 'React Native'], ['expo', 'Expo'], ['kotlin', 'Kotlin'], ['jetpackcompose', 'Compose'], ['android', 'Android'], ['mediapipe', 'MediaPipe']]],
+  ['Backend and AI', 'Backend, AI', [['nodedotjs', 'Node.js'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['postgresql', 'PostgreSQL'], ['supabase', 'Supabase'], ['googlegemini', 'Gemini API']]],
+  ['Industry and IoT', 'Industrial', [['ladder', 'CODESYS'], ['conveyor', 'Factory I/O'], ['cplusplus', 'C++'], ['espressif', 'ESP32'], ['raspberrypi', 'Raspberry Pi'], ['arduino', 'Arduino']]],
+];
+const more = [
+  ['Front end', 'Front end', [['vuedotjs', 'Vue'], ['nuxt', 'Nuxt'], ['svelte', 'Svelte'], ['angular', 'Angular'], ['solid', 'SolidJS'], ['shadcnui', 'shadcn/ui'], ['tanstack', 'TanStack']]],
+  ['Apps', 'Apps', [['swift', 'Swift'], ['flutter', 'Flutter'], ['capacitor', 'Capacitor'], ['ionic', 'Ionic'], ['webassembly', 'WebAssembly'], ['webgpu', 'WebGPU'], ['godotengine', 'Godot']]],
+  ['Vision and data', 'Vision, data', [['opencv', 'OpenCV'], ['ultralytics', 'YOLO'], ['tensorflow', 'LiteRT'], ['pytorch', 'PyTorch'], ['scikitlearn', 'scikit-learn'], ['pandas', 'pandas'], ['jupyter', 'Jupyter']]],
+  ['AI and models', 'AI, models', [['claude', 'Claude API'], ['modelcontextprotocol', 'MCP'], ['huggingface', 'Hugging Face'], ['ollama', 'Ollama'], ['mlflow', 'MLflow'], ['numpy', 'NumPy'], ['polars', 'Polars']]],
+  ['Back end', 'Back end', [['go', 'Go'], ['rust', 'Rust'], ['django', 'Django'], ['nestjs', 'NestJS'], ['graphql', 'GraphQL'], ['firebase', 'Firebase'], ['mongodb', 'MongoDB']]],
+  ['Cloud', 'Cloud', [['docker', 'Docker'], ['kubernetes', 'Kubernetes'], ['cloud', 'AWS'], ['vercel', 'Vercel'], ['railway', 'Railway'], ['githubactions', 'Actions'], ['turborepo', 'Turborepo']]],
+  ['Hardware and 3D', 'Hardware, 3D', [['waves', 'LoRaWAN'], ['autodesk', 'Fusion 360'], ['cube', 'SolidWorks'], ['openscad', 'OpenSCAD'], ['freecad', 'FreeCAD'], ['bambulab', 'Bambu Lab'], ['blender', 'Blender']]],
+];
+const tile = ([icon, name], x, y, w, h, size, font, i, tint) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${C.plate}" stroke="${C.slot}" stroke-width="2"/>`
+  + (tint ? `<rect class="on" style="animation-delay:${(i * 0.5 - 12).toFixed(1)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${C.yellow}" stroke-width="2.5"/>` : '')
+  + glyph(icon, x + w / 2, font ? y + (h - size - font - 5) / 2 : y + (h - size) / 2, size, tint)
+  + (font ? `<text class="p" x="${x + w / 2}" y="${y + h - (h - size - font - 5) / 2 - 1}" text-anchor="middle" style="font-size:${font}px">${name}</text>` : '');
+
+function shelf(id, title, note, groups, wide, phone, tint) {
+  const label = said2(title, groups), per = groups[0][2].length, sx = 212, tw = (846 - sx - (per - 1) * 8) / per;
+  const top = 96, H = Math.ceil((top + groups.length * (wide.h + 8) + 16) / 30) * 30;
+  const pw = (346 - (phone.per - 1) * 6) / phone.per;
+  let y = 82;
+  const stack = groups.map(([g, , t], r) => {
+    const out = `<text class="h" x="22" y="${y + 14}" style="font-size:16px">${g}</text>`
+      + t.map((e, c) => tile(e, 22 + (c % phone.per) * (pw + 6), y + 25 + Math.floor(c / phone.per) * (phone.h + 6), pw, phone.h, phone.size, phone.font, r * per + c, tint)).join('');
+    y += 25 + Math.ceil(per / phone.per) * (phone.h + 6) + 14;
+    return out;
+  }).join('');
+  save(id,
+    svg(W, H, label, belt(26, H, 44) + `<text class="h" x="94" y="50" style="font-size:24px">${title}</text><text x="94" y="76" style="font-size:16px">${note}</text>`
+      + groups.map(([, g, t], r) => `<text class="h" x="94" y="${top + r * (wide.h + 8) + wide.h / 2 + 5}" style="font-size:15px">${g}</text>` + t.map((e, c) => tile(e, sx + c * (tw + 8), top + r * (wide.h + 8), tw, wide.h, wide.size, wide.font, r * per + c, tint)).join('')).join(''), { css: LIGHT }),
+    svg(M, y, label, `<text class="h" x="22" y="40" style="font-size:22px">${title}</text><text x="22" y="64" style="font-size:15px">${note}</text>` + stack, { css: LIGHT }));
+}
+shelf('tools', 'What I work with', 'What my projects run on', core, { h: 74, size: 32, font: 14 }, { per: 3, h: 72, size: 30, font: 14 }, true);
+shelf('toolbox', 'Also in my toolbox', 'I pick these up fast when a project needs them', more, { h: 56, size: 22, font: 12.5 }, { per: 4, h: 56, size: 21, font: 12 }, false);
+
+const skills = [
+  ['Web apps and internal tools', ['Booking, billing and tracking', 'systems that replace the', 'spreadsheet you outgrew.'], ['Booking, billing and tracking systems', 'that replace the spreadsheet you outgrew.']],
+  ['AI agents you can audit', ['Assistants for WhatsApp or web', 'with written rules on anything', 'sensitive.'], ['Assistants for WhatsApp or the web, with', 'written rules on anything sensitive.']],
+  ['Industrial and IoT systems', ['Sensors, controllers and the', 'software that turns readings', 'into decisions.'], ['Sensors, controllers and the software', 'that turns their readings into decisions.']],
+];
+const skillLabel = 'What I can build for you. ' + skills.map(([n, w]) => `${n}: ${w.join(' ')}`).join(' ');
+save('skills',
+  svg(W, 210, skillLabel, belt(26, 210, 44) + `<text class="h" x="94" y="54" style="font-size:24px">What I can build for you</text>`
+    + skills.map(([n, w], i) => { const x = 94 + i * 256; return `<rect x="${x}" y="78" width="240" height="116" rx="6" fill="${C.plate}" stroke="${C.edge}" stroke-width="2"/><rect x="${x}" y="78" width="240" height="6" rx="3" fill="${C.yellow}"/><text class="h" x="${x + 14}" y="111" style="font-size:14.500px">${n}</text>` + lines(w, x + 14, 137, 20, 'style="font-size:14.5px"'); }).join('')),
+  svg(M, 334, skillLabel, `<text class="h" x="22" y="42" style="font-size:22px">What I can build for you</text>`
+    + skills.map(([n, , p], i) => { const y = 62 + i * 90; return `<rect x="22" y="${y}" width="346" height="80" rx="6" fill="${C.plate}" stroke="${C.edge}" stroke-width="2"/><rect x="22" y="${y}" width="6" height="80" rx="3" fill="${C.yellow}"/><text class="h" x="40" y="${y + 25}" style="font-size:16px">${n}</text>` + lines(p, 40, y + 47, 20, 'style="font-size:15px"'); }).join('')));
+
+// Trophy case, in pixels. g and d are the metal, w the shine.
+const ART = {
+  cup: ['..ggggggg..', 'gggwgggdggg', 'g.gwgggdg.g', 'g.gwgggdg.g', '.ggwgggdgg.', '...ggggd...', '....ggd....', '.....g.....', '.....d.....', '...ggggd...', '..bbbbbbb..'],
+  chip: ['..g..g..g..', '.ggggggggg.', '.gbbbbbbbg.', 'ggbwbbbwbgg', '.gbbwbbbbg.', '.gbbbwbbbg.', 'ggbbwbbbbgg', '.gbwbwwwbg.', '.gbbbbbbbg.', '.ggggggggg.', '..g..g..g..'],
+  book: ['...........', '.ggggdgggg.', 'gwwwwdwwwwg', 'gwbbwdwbbwg', 'gwwwwdwwwwg', 'gwbbwdwbbwg', 'gwwwwdwwwwg', 'gwbbwdwbbwg', 'gwwwwdwwwwg', '.ggggdgggg.', '.....d.....'],
+};
+const METAL = { gold: { g: '#ffc21a', d: '#c98f0a', w: '#fff1c2', b: '#2a3aa8' }, silver: { g: '#c3cbf2', d: '#8391d6', w: '#ffffff', b: '#2a3aa8' }, blue: { g: '#8f9dff', d: '#5468e0', w: '#f4f6ff', b: '#14238a' } };
+const pixels = (art, metal, x, y, p) => `<g shape-rendering="crispEdges">${ART[art].map((r, j) => [...r].map((c, i) => (METAL[metal][c] ? `<rect x="${x + i * p}" y="${y + j * p}" width="${p}" height="${p}" fill="${METAL[metal][c]}"/>` : '')).join('')).join('')}</g>`;
+const wins = [
+  ['cup', 'gold', 'First place', ['Innovathon', 'Mollendo 2026']],
+  ['cup', 'gold', 'First place', ['Mec-Hackathon', 'PERUMEC 2026']],
+  ['cup', 'gold', 'First place', ['Cuscontest 2026', 'Elite category']],
+  ['cup', 'gold', 'First place', ['Wichariy 2026', 'with Anovum']],
+  ['cup', 'gold', 'First place', ['GreenTech Challenge', 'with NextTrip, 2025']],
+  ['cup', 'silver', 'Second place', ['Hackatón IDEA', '2026, with NEXO+']],
+  ['chip', 'blue', '378 of 8,682', ['IEEEXtreme 20.0', 'competing alone']],
+  ['book', 'blue', 'Harvard alumni', ['Aspire Leadership', 'Program']],
+];
+const winLabel = 'Trophy case. ' + wins.map(([, , a, b]) => `${a}: ${b.join(' ')}`).join('. ');
+const SHINE = '.t{animation:hop 8s steps(1) infinite}@keyframes hop{0%{transform:translateY(-4px)}3%,100%{transform:none}}';
+const win = ([art, metal, a, b], i, x, y, w, h, fs) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${C.plate}" stroke="${C.edge}" stroke-width="2"/><g class="t" style="animation-delay:${i - 8}s">${pixels(art, metal, x + w / 2 - 27.5, y + 14, 5)}</g>`
+  + `<text class="h" x="${x + w / 2}" y="${y + 95}" text-anchor="middle" style="font-size:${fs + 1.5}px;fill:${metal === 'gold' ? C.yellow : C.paper}">${a}</text>`
+  + b.map((t, k) => `<text x="${x + w / 2}" y="${y + 116 + k * 18}" text-anchor="middle" style="font-size:${fs}px">${t}</text>`).join('');
+save('wins',
+  svg(W, 420, winLabel, belt(26, 420, 44) + `<text class="h" x="94" y="54" style="font-size:24px">Trophy case</text>`
+    + wins.map((e, i) => win(e, i, 94 + (i % 4) * 190.7, 78 + Math.floor(i / 4) * 164, 180, 152, 14.5)).join(''), { css: SHINE }),
+  svg(M, 726, winLabel, `<text class="h" x="22" y="42" style="font-size:22px">Trophy case</text>`
+    + wins.map((e, i) => win(e, i, 22 + (i % 2) * 177, 62 + Math.floor(i / 2) * 163, 169, 153, 15)).join(''), { css: SHINE }));
 
 const building = [
   ['WARPIN', ['Social app for university', 'students, live across Peru.', 'Co-founder and developer.'], ['Social app for university students, live', 'across Peru. Co-founder and developer.']],
