@@ -1,4 +1,4 @@
-<a href="https://q3son.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/header-still.webp"><img src="img/header.webp" width="100%" alt="A factory cell with conveyors and a robot arm. A line sweeps across it and turns the real machine into green ones and zeros wired to circuit lines. The text says: Software that runs real things."></picture></a>
+<a href="https://q3son.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/header-still.webp"><img src="img/header.webp" width="100%" alt="A factory cell with conveyors and a robot arm. A line sweeps across it and turns the real machine into its software drawing. The text says: Software that runs real things."></picture></a>
 
 I'm Edson Subia, a full-stack and IoT developer in Arequipa, Peru. I build web apps, AI agents and industrial systems. That factory is my own simulation: [open the site and press the emergency stop](https://q3son.github.io).
 
